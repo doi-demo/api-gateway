@@ -19,8 +19,7 @@ const server = http.createServer((req, res) => {
   });
 
   proxy.on("error", (err) => {
-    res.writeHead(502);
-    res.end(`Bad Gateway: ${err.message}`);
+    throw err;
   });
 
   req.pipe(proxy);
